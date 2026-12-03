@@ -1,5 +1,5 @@
-//const API_URL = "http://localhost:3000";
-const API_URL = "";
+const API_URL = "http://localhost:3000";
+//const API_URL = "";
 
 async function pokreni() {
     let netocno = document.getElementById("netocno");
@@ -19,7 +19,7 @@ async function pokreni() {
         if(filmovi[randomac].znam == 1 && postoji){
             mjenjanjeFilma();
         }else{
-            prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0";
+            prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1";
             naziv.innerHTML = filmovi[randomac].ime;
         }
     }
