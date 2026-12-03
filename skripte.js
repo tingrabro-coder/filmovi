@@ -19,7 +19,7 @@ async function pokreni() {
         if(filmovi[randomac].znam == 1 && postoji){
             mjenjanjeFilma();
         }else{
-            prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1";
+            prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1&playsinline=1";            
             naziv.innerHTML = filmovi[randomac].ime;
         }
     }
