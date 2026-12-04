@@ -1,5 +1,5 @@
-const API_URL = "http://localhost:3000";
-//const API_URL = "";
+//const API_URL = "http://localhost:3000";
+const API_URL = "";
 
 async function pokreni() {
     let netocno = document.getElementById("netocno");
