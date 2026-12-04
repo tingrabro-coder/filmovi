@@ -25,10 +25,11 @@ app.get("/filmovi", (req, res) => {
     });
 });
 
-app.post("/ocjeni/:ime/:ocjena", (req, res) => {
+app.post("/ocjeni/:ime/:ocjena/:korisnik", (req, res) => {
     const ime = req.params.ime;
     const ocjena = req.params.ocjena;
-    db.query("UPDATE film SET znam = $1 WHERE ime = $2",[ocjena, ime]);
+    const korisnik = req.params.korisnik;
+    db.query(`UPDATE film SET ${korisnik} = $1 WHERE ime = $2`,[ocjena, ime]);
     res.send("Ocjena spremljena!");
 });
 
