@@ -148,4 +148,9 @@
     #container {
         padding: 10px 20px;
     }
+    .jedanOdabir{
+        height: 40dvh;
+        width: 40%;
+        margin: 5%
+    }
 }
