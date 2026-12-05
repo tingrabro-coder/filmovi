@@ -55,22 +55,55 @@ async function pokreni() {
     function mjenjanjeFilma() {
         if(korisnik == "nikola"){
                 randomac = Math.floor(Math.random() * (filmovi.length * 0.25));
+                let postoji = filmovi.slice(0, Math.ceil(filmovi.length * 0.25)).some(film => film.nikola === false);
+            if(filmovi[randomac].nikola == true && postoji){
+                    mjenjanjeFilma();
+                }else if(!postoji){
+                    return;
+                }else{
+                    prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1&playsinline=1";            
+                    naziv.innerHTML = filmovi[randomac].ime;
             }
+            }
+        
             if(korisnik == "helena"){    
                 randomac = Math.floor(filmovi.length * 0.25) + Math.floor(Math.random() * Math.ceil(filmovi.length * 0.25));
+                let postoji = filmovi.slice(Math.floor(filmovi.length * 0.25), Math.ceil(filmovi.length * 0.50)).some(film => film.helena === false);
+                if(filmovi[randomac].helena == true && postoji){
+                    mjenjanjeFilma();
+                }else if(!postoji){
+                    return;
+                }else{
+                    prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1&playsinline=1";            
+                    naziv.innerHTML = filmovi[randomac].ime;
             }
+            }
+        
             if(korisnik == "karlo"){    
                 randomac = Math.floor(filmovi.length * 0.50) + Math.floor(Math.random() * Math.ceil(filmovi.length * 0.25));
+                let postoji = filmovi.slice(Math.floor(filmovi.length * 0.50), Math.ceil(filmovi.length * 0.75)).some(film => film.karlo === false);
+                if(filmovi[randomac].karlo == true && postoji){
+                    mjenjanjeFilma();
+                }else if(!postoji){
+                    return;
+                }else{
+                    prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1&playsinline=1";            
+                    naziv.innerHTML = filmovi[randomac].ime;
             }
+            }
+        
             if(korisnik == "tin"){    
                 randomac = Math.floor(filmovi.length * 0.75) + Math.floor(Math.random() * (filmovi.length - Math.floor(filmovi.length * 0.75)));
+                let postoji = filmovi.slice(Math.floor(filmovi.length * 0.75)).some(film => film.tin === false);
+                if(filmovi[randomac].tin == true && postoji){
+                    mjenjanjeFilma();
+                }else if(!postoji){
+                    return;
+                }
+                else{
+                    prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1&playsinline=1";            
+                    naziv.innerHTML = filmovi[randomac].ime;
             }
-        let postoji = filmovi.some(film => film.nikola == false);
-        if(filmovi[randomac].nikola == true && postoji){
-            mjenjanjeFilma();
-        }else{
-            prozor.src = filmovi[randomac].link + "?autoplay=1&controls=1&rel=0&mute=1&playsinline=1";            
-            naziv.innerHTML = filmovi[randomac].ime;
         }
     }
     
