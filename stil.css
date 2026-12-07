@@ -7,7 +7,7 @@ body{
 }
 @font-face{
     font-family:Bangers;
-    src:"font/Bangers-Regular.ttf";
+    src: url("./font/Bangers-Regular.ttf") format("truetype");
 }
 nav{
     height: 100px;
