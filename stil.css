@@ -2,9 +2,28 @@
     box-sizing: border-box;
     margin: 0;
 }
+body{
+    background-color: #0f0f0f;
+}
+@font-face{
+    font-family:Bangers;
+    src:"font/Bangers-Regular.ttf";
+}
+nav{
+    height: 100px;
+    font-family: Bangers, Impact, Haettenschweiler, sans-serif;
+    font-size: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f0f0f0;
+    flex-direction: column;
+}
+#navTekst{
+    font-size: 15px;
+}
 #pocetniOdabir{
-    background-color: #f0f0f0;
-    height: 100dvh;
+    height: calc(90vh - 100px);
     width: 100%;
     display: flex;
     flex-wrap: wrap;
@@ -13,13 +32,13 @@
     row-gap: 0;
 }
 .jedanOdabir{
-    height: 40dvh;
+    height: 40%;
     width: 40%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: Impact, Haettenschweiler, sans-serif;
-    background-color: #afafaf;
+    font-family: Bangers, Impact, Haettenschweiler, sans-serif;
+    background-color: #2f2f2f;
     color: #f0f0f0;
     border-radius: 50px;
     font-size: 50px;
@@ -35,13 +54,13 @@
     content: "";
     width: 100%;
     height: 0;
-    background-color: #26547c;
+    background-color: #7adb70;
     position:absolute;
     bottom: 0;
     left: 0;
 }
 #progresHelena{
-    background-color: #ef476f20;
+    background-color: #db70c0;
 }
 #progresKarlo{
     background-color: #ffd166;
@@ -53,20 +72,20 @@
     position: absolute;
     font-size: 20px;
     bottom: 20px;
-    color: #f0f0f0;
+    color: black;
 }
+
 #container {
     width: 100%;
-    height: 100dvh;
+    height: calc(90vh - 100px);
     display: none;
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    background-color: #f0f0f0;
     padding: 50px;
 }
 #film{
-    width: 70%;
+    width: 85%;
     height: auto;
     position: relative;
 }
@@ -75,7 +94,7 @@
     height: 60dvh;
     border: none;
     border-radius: 50px;
-    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+
 }
 #prekrivanje{
     width: 60%;
@@ -86,22 +105,20 @@
     left: 67px;
 }
 #naziv{
-    font-family: Impact, Haettenschweiler, sans-serif;
+    font-family: Bangers, Impact, Haettenschweiler, sans-serif;
     font-size: 50px;
     margin: 20px 0 0 0;
-    color: #0f0f0f;
+    color: #f0f0f0;
     text-transform: uppercase;
     letter-spacing: -2%;
     visibility: hidden;
 } 
-
-
 .gumb{
     padding: 20px 40px;
     color: white;
-    font-family: Impact, Haettenschweiler, sans-serif;
+    font-family: Bangers, Impact, Haettenschweiler, sans-serif;
     font-size: 20px;
-    background-color: #0f0f0f;
+    background-color: #2f2f2f;
     border: none;
     border-radius: 100px;
     cursor: pointer;
@@ -111,7 +128,7 @@
     display: none;
 }
 .ocjena{
-    margin: 50px;
+    margin: 30px;
     width: 70px;
     height: 70px;
     border-radius: 100%;
@@ -126,6 +143,26 @@
     border: 2px solid #CF0000;
     color: #CF0000;
     background-color: #CF000020
+}
+footer{
+    height: 10dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 1vh;
+}
+#unutranjiFooter{
+    width: 82%;
+    height: 90%;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #2f2f2f;
+}
+#unutranjiFooter img{
+    height: 50%;
+    cursor: pointer;
 }
 @media only screen and (max-width: 590px) {
     #prekrivanje{
@@ -149,8 +186,9 @@
         padding: 10px 20px;
     }
     .jedanOdabir{
-        height: 40dvh;
+        height: 35dvh;
         width: 40%;
-        margin: 5%
+        margin: 5% 0 5% 5%;
+        font-size: 40px;
     }
 }

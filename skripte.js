@@ -14,6 +14,8 @@ async function pokreni() {
     let tin = document.getElementById("tin");
     let pocetniOdabir = document.getElementById("pocetniOdabir");
     let container = document.getElementById("container");
+    let home = document.getElementById("home");
+    let navTekst = document.getElementById("navTekst");
     let randomac;
     const response = await fetch(`${API_URL}/filmovi`);
     const filmovi = await response.json();
@@ -21,11 +23,11 @@ async function pokreni() {
     let osobe = [nikola, helena, karlo, tin];
     let brojacFilmova;
     
-    console.log(filmovi[0]["ime"])
 
     osobe.forEach(osoba => {
         osoba.addEventListener("click", function() {
             korisnik = osoba.id;
+            navTekst.innerHTML = osoba.id.toUpperCase();
             pocetniOdabir.style.display = "none";
             container.style.display = "flex";
             mjenjanjeFilma();
@@ -35,7 +37,6 @@ async function pokreni() {
     function pokazivanjePostotkaOdradensti() {
         osobe.forEach((osoba, index) => {
             let brojacFilmova = 0;
-
             let broj = Math.ceil(filmovi.length / 4);
             let pocetak = index * broj;
             let kraj = Math.min(pocetak + broj, filmovi.length);
@@ -47,10 +48,10 @@ async function pokreni() {
             }
 
             osoba.children[2].innerHTML = brojacFilmova + "/" + (kraj - pocetak);
-            osoba.children[1].style.height = ((brojacFilmova / (kraj - pocetak)) * 100) + "%"
+            osoba.children[1].style.height = ((brojacFilmova / (kraj - pocetak)) * 100) + "%";
         });
     }
-    pokazivanjePostotkaOdradensti()
+    pokazivanjePostotkaOdradensti();
     
     function mjenjanjeFilma() {
         if(korisnik == "nikola"){
@@ -130,6 +131,15 @@ async function pokreni() {
     
     netocno.addEventListener("click", function() {
         sljedeciFilm();
+    });
+    
+    //---------------------footer-------------------------
+    home.addEventListener("click", function(){
+        container.style.display = "none";
+        sljedeciFilm();
+        pokazivanjePostotkaOdradensti();
+        navTekst.innerHTML = "";
+        pocetniOdabir.style.display = "flex"; 
     });
 }
 
