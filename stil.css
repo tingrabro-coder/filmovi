@@ -29,7 +29,8 @@ nav{
     flex-wrap: wrap;
     align-content: center;
     justify-content: center;
-    row-gap: 0;
+    row-gap: 5%;
+    column-gap: 2,5%
 }
 .jedanOdabir{
     height: 40%;
@@ -43,7 +44,6 @@ nav{
     border-radius: 50px;
     font-size: 50px;
     cursor: pointer;
-    margin: 20px;
     position: relative;
     overflow: hidden;
 }
@@ -185,10 +185,13 @@ footer{
     #container {
         padding: 10px 20px;
     }
+    #pocetniOdabir{
+        row-gap: 2%;
+        column-gap: 5%
+    }
     .jedanOdabir{
         height: 40%;
         width: 40%;
-        margin: 0 0 5% 5%;
         font-size: 40px;
     }
 }
