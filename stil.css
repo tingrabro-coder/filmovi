@@ -23,7 +23,7 @@ nav{
     font-size: 15px;
 }
 #pocetniOdabir{
-    height: calc(90vh - 100px);
+    height: calc(90dvh - 100px);
     width: 100%;
     display: flex;
     flex-wrap: wrap;
@@ -77,7 +77,7 @@ nav{
 
 #container {
     width: 100%;
-    height: calc(90vh - 100px);
+    height: calc(90dvh - 100px);
     display: none;
     align-items: center;
     justify-content: center;
@@ -149,7 +149,7 @@ footer{
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-bottom: 1vh;
+    padding-bottom: 1dvh;
 }
 #unutranjiFooter{
     width: 82%;
