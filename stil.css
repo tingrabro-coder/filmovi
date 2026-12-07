@@ -186,9 +186,9 @@ footer{
         padding: 10px 20px;
     }
     .jedanOdabir{
-        height: 35dvh;
+        height: 40%;
         width: 40%;
-        margin: 5% 0 0 5%;
+        margin: 0 0 5% 5%;
         font-size: 40px;
     }
 }
