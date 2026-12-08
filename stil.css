@@ -74,6 +74,17 @@ nav{
     bottom: 20px;
     color: black;
 }
+.pregledi{
+    position: absolute;
+    top: 20px;
+    color: #f0f0f0;
+    font-size: 20px;
+    display: flex;
+}
+.pregledi img{
+    height: 20px;
+    margin-left: 5px;
+}
 
 #container {
     width: 100%;

@@ -25,6 +25,18 @@ app.get("/filmovi", (req, res) => {
     });
 });
 
+app.get("/pregledi", (req, res) =>{
+   db.query("SELECT * FROM korisnik ORDER BY id ASC", (err, rezultat) =>{
+      res.json(rezultat.rows); 
+   });
+});
+
+app.post("/dodavanjePregleda/:korisnik", (req, res) =>{
+    let korisnik = req.params.korisnik;
+    db.query("UPDATE korisnik SET brojpregleda = brojpregleda + 1 WHERE ime = $1", [korisnik]);
+    res.send("Pregledano");
+});
+
 app.post("/ocjeni/:ime/:ocjena/:korisnik", (req, res) => {
     const ime = req.params.ime;
     const ocjena = req.params.ocjena;

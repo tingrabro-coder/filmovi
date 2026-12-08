@@ -17,14 +17,30 @@ async function pokreni() {
     let home = document.getElementById("home");
     let navTekst = document.getElementById("navTekst");
     let randomac;
-    const response = await fetch(`${API_URL}/filmovi`);
-    const filmovi = await response.json();
+    let response = await fetch(`${API_URL}/filmovi`);
+    let filmovi = await response.json();
     let korisnik;
+    let pregledi;
     let osobe = [nikola, helena, karlo, tin];
     let brojacFilmova;
     
-
-    osobe.forEach(osoba => {
+    
+    
+    async function dohvacanjePregleda(){
+        let dohvacanjePregleda = await fetch(`${API_URL}/pregledi`);
+        pregledi = await dohvacanjePregleda.json();
+        osobe.forEach((osoba, index) =>{
+           osoba.children[3].children[0].innerHTML = pregledi[index].brojpregleda;
+        });
+    }
+    dohvacanjePregleda();
+    
+    async function dodavanjePregleda(){
+        fetch(`${API_URL}/dodavanjePregleda/${korisnik}`, {method: "POST"});
+        await dohvacanjePregleda();
+    }
+    
+    osobe.forEach((osoba, index) => {
         osoba.addEventListener("click", function() {
             korisnik = osoba.id;
             navTekst.innerHTML = osoba.id.toUpperCase();
@@ -53,7 +69,9 @@ async function pokreni() {
     }
     pokazivanjePostotkaOdradensti();
     
-    function mjenjanjeFilma() {
+    async function mjenjanjeFilma() {
+        response = await fetch(`${API_URL}/filmovi`);
+        filmovi = await response.json();
         if(korisnik == "nikola"){
                 randomac = Math.floor(Math.random() * (filmovi.length * 0.25));
                 let postoji = filmovi.slice(0, Math.ceil(filmovi.length * 0.25)).some(film => film.nikola === false);
@@ -114,6 +132,7 @@ async function pokreni() {
         naziv.style.visibility = "visible";
         prikaz.style.display = "none";
         sljedeci.style.display = "block";
+        dodavanjePregleda();
     });
 
     function sljedeciFilm() {
